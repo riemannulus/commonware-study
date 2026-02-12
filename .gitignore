@@ -1,0 +1,34 @@
+# OMC
+.omc
+.omc/
+
+# Dependencies
+node_modules/
+
+# Build output
+build/
+dist/
+.docusaurus/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cache
+.cache-loader

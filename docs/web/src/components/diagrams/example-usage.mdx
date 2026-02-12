@@ -1,0 +1,363 @@
+# Visualization Components - Usage Examples
+
+This document demonstrates how to use the interactive visualization components in Docusaurus MDX files.
+
+## Import Components
+
+```jsx
+import {
+  SimplexConsensusFlow,
+  PrimitivesDependencyGraph,
+  MMRTreeVisualization,
+  ReedSolomonDemo,
+  HandshakeSequence,
+} from '@site/src/components/diagrams';
+```
+
+## Example 1: Simplex Consensus Flow
+
+Use this component to explain the Simplex consensus protocol in the consensus documentation.
+
+```mdx
+---
+title: Simplex Consensus Protocol
+---
+
+# Simplex Consensus
+
+Simplex provides Byzantine fault-tolerant consensus with 2-hop finalization.
+
+import { SimplexConsensusFlow } from '@site/src/components/diagrams';
+
+<SimplexConsensusFlow />
+
+## How It Works
+
+The visualization above shows the complete flow:
+1. **Leader Proposal**: The current leader proposes a block
+2. **Voter Notarization**: Voters sign and notarize the proposal
+3. **Quorum Certificate**: A QC is formed when threshold is reached
+4. **Chain Growth**: Next view references previous QC
+```
+
+## Example 2: Primitives Dependency Graph
+
+Use this for the architecture overview or getting started guide.
+
+```mdx
+---
+title: Commonware Architecture
+---
+
+# Architecture Overview
+
+Commonware consists of 15 composable primitives organized in layers.
+
+import { PrimitivesDependencyGraph } from '@site/src/components/diagrams';
+
+<PrimitivesDependencyGraph />
+
+## Layer Structure
+
+- **Foundation**: Core runtime and serialization
+- **Core**: Cryptography and math primitives
+- **Networking**: P2P, streaming, and broadcast
+- **Data**: Storage and erasure coding
+- **Coordination**: Consensus, mempool, and threshold crypto
+```
+
+## Example 3: MMR Tree Visualization
+
+Use this in the storage or cryptography documentation.
+
+```mdx
+---
+title: Merkle Mountain Range
+---
+
+# Merkle Mountain Range (MMR)
+
+MMR is an append-only authenticated data structure.
+
+import { MMRTreeVisualization } from '@site/src/components/diagrams';
+
+<MMRTreeVisualization />
+
+## Properties
+
+- **Append-Only**: Efficiently add new elements
+- **Proof Generation**: Click any node to see its Merkle proof
+- **Multiple Peaks**: Maintains multiple perfect binary trees
+```
+
+## Example 4: Reed-Solomon Demo
+
+Use this in the data availability / erasure coding documentation.
+
+```mdx
+---
+title: Erasure Coding with Reed-Solomon
+---
+
+# Reed-Solomon Erasure Coding
+
+Commonware uses Reed-Solomon codes for data availability.
+
+import { ReedSolomonDemo } from '@site/src/components/diagrams';
+
+<ReedSolomonDemo />
+
+## How to Use the Demo
+
+1. Click **Generate Parity** to create redundant blocks
+2. Click **Simulate Loss** to randomly corrupt data
+3. Click **Recover** to restore lost blocks
+
+## Mathematical Foundation
+
+With `k` data blocks and `m` parity blocks, Reed-Solomon can recover from up to `m` block losses.
+```
+
+## Example 5: Handshake Sequence
+
+Use this in the networking / stream documentation.
+
+```mdx
+---
+title: Stream Encryption
+---
+
+# Encrypted Streaming Protocol
+
+Commonware's stream primitive provides authenticated encryption.
+
+import { HandshakeSequence } from '@site/src/components/diagrams';
+
+<HandshakeSequence />
+
+## Protocol Details
+
+The handshake uses:
+- **X25519**: Elliptic curve Diffie-Hellman key exchange
+- **ChaCha20-Poly1305**: AEAD encryption
+- **HKDF-SHA256**: Key derivation function
+
+## Security Properties
+
+- Forward secrecy through ephemeral keys
+- No certificate infrastructure required
+- Quantum-resistant key derivation
+```
+
+## Responsive Design
+
+All components are responsive and work on mobile devices:
+
+```css
+/* Components automatically adjust for small screens */
+@media (max-width: 768px) {
+  /* Stacks horizontally-laid elements vertically */
+  /* Reduces font sizes appropriately */
+  /* Touch-friendly button sizes */
+}
+```
+
+## Dark Mode
+
+Components automatically adapt to Docusaurus dark mode using CSS variables:
+
+```css
+/* Light mode */
+:root {
+  --ifm-color-primary: #2563eb;
+}
+
+/* Dark mode */
+[data-theme='dark'] {
+  --ifm-color-primary: #60a5fa;
+}
+```
+
+## Custom Styling
+
+You can wrap components in custom containers for additional styling:
+
+```mdx
+<div style={{ maxWidth: '800px', margin: '0 auto' }}>
+  <SimplexConsensusFlow />
+</div>
+```
+
+## Performance Tips
+
+1. **Lazy Loading**: Components are only loaded when the page is visited
+2. **Code Splitting**: Each component is in its own chunk
+3. **CSS-Only Animations**: Most animations use CSS transitions
+4. **Memoization**: Components use React.memo where appropriate
+
+## Accessibility
+
+All components include:
+- Keyboard navigation support
+- ARIA labels for screen readers
+- Sufficient color contrast ratios
+- Focus indicators
+- Alt text for visual elements
+
+## Integration with Docusaurus Features
+
+### Use with Tabs
+
+```mdx
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { SimplexConsensusFlow } from '@site/src/components/diagrams';
+
+<Tabs>
+  <TabItem value="visualization" label="Visualization">
+    <SimplexConsensusFlow />
+  </TabItem>
+  <TabItem value="code" label="Code Example">
+    ```rust
+    // Rust implementation
+    ```
+  </TabItem>
+</Tabs>
+```
+
+### Use with Admonitions
+
+```mdx
+import { ReedSolomonDemo } from '@site/src/components/diagrams';
+
+:::tip Interactive Demo
+Try the interactive demo below to understand Reed-Solomon coding:
+
+<ReedSolomonDemo />
+:::
+```
+
+### Use with Code Blocks
+
+```mdx
+import { HandshakeSequence } from '@site/src/components/diagrams';
+
+## Protocol Implementation
+
+<HandshakeSequence />
+
+Here's how to implement the handshake in Rust:
+
+```rust
+use commonware_stream::{Handshake, X25519};
+
+async fn establish_connection() {
+    let handshake = Handshake::new();
+    // Implementation...
+}
+```
+```
+
+## Troubleshooting
+
+### Component Not Rendering
+
+Check that:
+1. Import path is correct: `@site/src/components/diagrams`
+2. MDX file has proper frontmatter
+3. React Flow CSS is loaded (for PrimitivesDependencyGraph)
+
+### TypeScript Errors
+
+Ensure `reactflow` types are installed:
+```bash
+npm install --save-dev @types/react @types/react-dom
+```
+
+### Styling Issues
+
+Verify Docusaurus CSS variables are loaded:
+```css
+/* Should be in src/css/custom.css */
+:root {
+  --ifm-color-primary: #2563eb;
+  /* ... other variables */
+}
+```
+
+## Contributing
+
+To add new visualization components:
+
+1. Create new `.tsx` file in `/src/components/diagrams/`
+2. Follow existing component patterns
+3. Add Korean comments for maintainability
+4. Export from `index.ts`
+5. Update this documentation
+6. Add usage examples
+
+## Example Page Structure
+
+```mdx
+---
+sidebar_position: 1
+title: Consensus
+---
+
+import { SimplexConsensusFlow } from '@site/src/components/diagrams';
+
+# Simplex Consensus Protocol
+
+Simplex is a streamlined Byzantine fault-tolerant consensus protocol.
+
+## Overview
+
+<SimplexConsensusFlow />
+
+## Key Features
+
+- **2-hop finalization**: 33% faster than traditional 3-chain
+- **Threshold signatures**: BLS signature aggregation
+- **View synchronization**: Automatic leader rotation
+
+## Implementation
+
+```rust
+use commonware_consensus::{Simplex, View};
+
+// Your code here
+```
+
+## Performance Characteristics
+
+| Metric | Value |
+|--------|-------|
+| Finality Time | 2 blocks |
+| Throughput | 10k+ TPS |
+| Latency | <500ms |
+
+## Further Reading
+
+- [Consensus Primitive Documentation](/docs/primitives/consensus)
+- [Integration Guide](/docs/integration/consensus)
+```
+
+## Best Practices
+
+1. **Placement**: Add visualizations early in sections for immediate engagement
+2. **Context**: Provide text explanation before and after the component
+3. **Progressive Enhancement**: Ensure content is understandable without JavaScript
+4. **Loading States**: Components handle their own loading/animation states
+5. **Mobile Testing**: Always test on mobile devices
+
+## Version Compatibility
+
+| Component | Docusaurus | React | React Flow |
+|-----------|------------|-------|------------|
+| All | 3.7.0+ | 18.3.1+ | 11.11.0+ |
+
+## Resources
+
+- [Docusaurus MDX Guide](https://docusaurus.io/docs/markdown-features)
+- [React Flow Documentation](https://reactflow.dev/)
+- [D3 Gallery](https://d3-graph-gallery.com/)
